@@ -1,0 +1,10 @@
+{
+  "name": "i-fios-good",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Gestão têxtil acadêmica — SENAI",
+  "type": "commonjs",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node servidor.js", "test": "node --test teste_validacao.js", "test:mysql": "node teste_mysql.js" },
+  "dependencies": { "mysql2": "^3.14.0" }
+}

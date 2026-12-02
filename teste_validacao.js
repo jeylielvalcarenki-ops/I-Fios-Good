@@ -1,0 +1,12 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {validate}=require('./validacao');
+const demo=require('./dados_demo.json');
+const fresh=()=>structuredClone(demo);
+test('dados demonstrativos válidos',()=>assert.doesNotThrow(()=>validate(fresh())));
+test('pedido de 49 peças é rejeitado',()=>{const d=fresh();d.pedidos[1].itens[0].qtd=49;assert.throws(()=>validate(d),/50 peças/);});
+test('pedido de 50 peças é aceito',()=>{const d=fresh();d.pedidos[1].itens[0].qtd=50;assert.doesNotThrow(()=>validate(d));});
+test('saldo negativo é rejeitado',()=>{const d=fresh();d.insumos[0].estoque=-1;assert.throws(()=>validate(d),/Estoque/);});
+test('referência inválida é rejeitada',()=>{const d=fresh();d.funcionarios[0].setorId=999;assert.throws(()=>validate(d),/Referência/);});
+test('perdas acima do lote são rejeitadas',()=>{const d=fresh();d.desperdicios[0].qtd=121;assert.throws(()=>validate(d),/Perdas/);});
+test('itens duplicados são rejeitados',()=>{const d=fresh();d.pedidos[0].itens.push({...d.pedidos[0].itens[0]});assert.throws(()=>validate(d),/duplicado/);});
